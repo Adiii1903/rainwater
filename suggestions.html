@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rainwater Harvesting Suggestions</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header / Navbar -->
+  <header>
+    <h1>Rainwater Harvesting Setup & Suggestions</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="input.html">Measure Rooftop</a>
+      <a href="results.html">Results</a>
+    </nav>
+  </header>
+
+  <!-- User Inputs -->
+  <section class="suggestion-section">
+    <h2>Setup Suggestions & Awareness</h2>
+
+    <div class="user-inputs">
+      <label for="tankCapacity">Tank Capacity (Litres):</label>
+      <input type="number" id="tankCapacity" min="1000" max="50000" value="10000">
+
+      <label for="familySize">Number of People:</label>
+      <input type="number" id="familySize" min="1" max="20" value="4">
+
+      <label for="roofArea">Rooftop Area (m²):</label>
+      <input type="number" id="roofArea" placeholder="Enter rooftop area in m²">
+
+      <button id="calculateBtn">Calculate Suggestions</button>
+    </div>
+
+    <!-- Tank Visualization -->
+    <div class="tank-container">
+      <div class="tank">
+        <div id="tank-fill"></div>
+      </div>
+      <p id="tank-text">Water stored in tank: 0 L</p>
+      <p id="ground-text">Overflow to ground: 0 L</p>
+      <p id="days-text">Water will last: 0 days</p>
+    </div>
+
+    <!-- Awareness / Quiz Cards -->
+    <div class="quiz-section">
+      <div class="quiz-card">
+        <p>Did you know? Harvested rainwater can reduce your water bill by up to 30%!</p>
+      </div>
+      <div class="quiz-card">
+        <p>Tip: Clean filters every 3 months for maximum efficiency.</p>
+      </div>
+      <div class="quiz-card">
+        <p>Overflow water can naturally recharge groundwater.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/results-tank.js"></script>
+</body>
+</html>

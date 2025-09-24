@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Measure Your Rooftop</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <!-- Leaflet Draw CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="logo">Smart RWH</div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="input.html">Input</a></li>
+    <li><a href="results.html">Results</a></li>
+    <li><a href="analytics.html">Analytics</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<!-- Input Section -->
+<section class="input-section">
+  <h2>Measure Your Rooftop</h2>
+  <div class="map-form-container">
+    
+    <!-- Map -->
+    <div id="map"></div>
+
+    <div id="box" style="display:flex; flex-direction:column; align-items:center; gap:15px; margin-bottom:30px;">
+  <label for="cityName" style="font-weight:bold; color:#00bcd4;">Enter Your City:</label>
+  <input type="text" id="cityName" placeholder="e.g., Mumbai" 
+         style="padding:8px 12px; border-radius:8px; border:none; width:200px; text-align:center;">
+  <button id="getRainfallBtn" 
+          style="padding:10px 20px; border:none; border-radius:8px; background:#00bcd4; color:white; font-weight:bold; cursor:pointer; transition:0.3s;"
+          onmouseover="this.style.background='#0288a7'" 
+          onmouseout="this.style.background='#00bcd4'">
+    Get Annual Rainfall
+  </button>
+  <p id="rainfallText" style="font-weight:bold; margin-top:10px; color:#00bcd4; font-size:1rem; text-align:center; border: 1px solid black; border-radius: 4px;">
+    Annual rainfall: -- mm
+  </p>
+</div>
+
+
+<!-- Your other scripts -->
+<script src="results-tank.js"></script>
+
+<!-- Add this script here -->
+<script>
+  // Predefined annual rainfall data
+  const rainfallData = {
+    "Mumbai": 2213.4,
+  "Delhi": 758.9,
+  "Bangalore": 970.0,
+  "Kolkata": 1813.3,
+  "Chennai": 1400.0,
+  "Pune": 722.0,
+  "Hyderabad": 859.6,
+  "Jaipur": 650.0,
+  "Ahmedabad": 800.0,
+  "Gurgaon": 623.4,
+  "Solapur": 1000.0,
+  "Satara": 1200.0,
+  "Guwahati": 1695.3,
+  "Imphal": 1381.1,
+  "Jammu": 1402.0,
+  "Kohima": 1727.6,
+  "Panaji": 2984.1,
+  "Port Blair": 2968.3,
+  "Shimla": 1487.3,
+  "Srinagar": 697.5,
+  "Agra": 760.7,
+  "Wagholi": 763 
+  };
+
+  const getRainfallBtn = document.getElementById("getRainfallBtn");
+  const cityInput = document.getElementById("cityName");
+  const rainfallText = document.getElementById("rainfallText");
+
+  getRainfallBtn.addEventListener("click", () => {
+    const city = cityInput.value.trim();
+    if (city === "") {
+      rainfallText.innerText = "Please enter a city name!";
+      return;
+    }
+
+    const formattedCity = city.charAt(0).toUpperCase() + city.slice(1).toLowerCase();
+
+    if (rainfallData[formattedCity]) {
+      rainfallText.innerText = `Annual rainfall in ${formattedCity}: ${rainfallData[formattedCity]} mm`;
+    } else {
+      rainfallText.innerText = "City not found! Please enter a valid city.";
+    }
+  });
+</script>
+
+
+    <!-- Form -->
+    <form id="roofForm">
+      <label>Rooftop Area (m²)</label>
+      <input type="number" id="area" placeholder="Draw your rooftop on map" required>
+
+      <label>Annual Rainfall (mm)</label>
+      <input type="number" id="rainfall" placeholder="e.g. 1200" required>
+      
+      
+
+      <label>Roof Type</label>
+      <select id="roofType">
+        <option value="Concrete">Concrete</option>
+        <option value="Metal">Metal</option>
+        <option value="Tile">Tile</option>
+      </select>
+
+      <button type="submit" class="btn-primary">Calculate</button>
+    </form>
+  </div>
+
+
+  
+
+</section>
+
+
+
+<!-- Footer -->
+<footer>
+  <p>&copy; 2025 Smart Rooftop Rainwater Harvesting | Developed by Ved & Team</p>
+</footer>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.draw/1.0.4/leaflet.draw.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-geometryutil/0.9.3/leaflet.geometryutil.min.js"></script>
+
+<script src="js/input.js"></script>
+</body>
+</html>
